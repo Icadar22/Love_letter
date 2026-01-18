@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>Pentru tine  ❤️</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(120deg, #fda1a1, #c2e9fb);
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .card {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        width: 340px;
+        z-index: 2;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        animation: fadeIn 1s ease;
+    }
+
+    h1, h2, p {
+        color: #dc093e;
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 10px 22px;
+        font-size: 16px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .next {
+        background: #f74d4d;
+        color: white;
+    }
+
+    .yes {
+        background: #f74d4d;
+        color: white;
+    }
+
+    .no {
+        background: #adb5bd;
+        color: white;
+        position: absolute;
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0; transform: scale(0.9);}
+        to {opacity: 1; transform: scale(1);}
+    }
+
+    .heart {
+        position: absolute;
+        bottom: -20px;
+        font-size: 20px;
+        animation: floatUp linear infinite;
+        opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+        from { transform: translateY(0); opacity: 1; }
+        to { transform: translateY(-110vh); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<div class="card" id="card">
+    <h1> ❤️ Pentru tine</h1>
+    <p>
+        Iti spun un secret.....
+        prezența ta îmi face zilele mai frumoase.
+        Cu tine, totul pare mai linistit și mai sincer.
+    </p>
+    <button class="next" onclick="nextStep()">Next ➜</button>
+</div>
+
+<script>
+    const card = document.getElementById("card");
+
+    function nextStep() {
+        card.innerHTML = `
+            <h2>💫 Vrei să fugim în lume împreună?</h2>
+            <button class="yes" onclick="yes()">DA</button>
+            <button class="no" id="no">NU</button>
+        `;
+
+        const noBtn = document.getElementById("no");
+        noBtn.style.top = "60%";
+        noBtn.style.left = "50%";
+
+        noBtn.addEventListener("mouseover", moveNo);
+        noBtn.addEventListener("click", moveNo);
+    }
+
+    function moveNo() {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 50);
+        const noBtn = document.getElementById("no");
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+
+    function yes() {
+        card.innerHTML = `
+            <h1> ❤️ Știam!</h1>
+            <p>
+                Atunci hai să ne pierdem prin lume,
+                să râdem mult,
+                să ne susținem unul pe altul
+                și să alegem mereu „noi”.
+            </p>
+            <p><strong>Cu tine, oriunde.</strong>  ❤️</p>
+        `;
+    }
+
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = " ❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }
+
+    setInterval(createHeart, 350);
+</script>
+
+</body>
+</html>
